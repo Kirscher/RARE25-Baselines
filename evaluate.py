@@ -129,7 +129,7 @@ def main(args):
         prefix=args.model,
         n_bootstrap=1000,
         min_neoplasia=1000,
-        ndbe_multiplier=1000,
+        ndbe_multiplier=100,
     )
     print("Bootstrap evaluation summary:")
     print(summary)
@@ -140,23 +140,21 @@ if __name__ == "__main__":
     parser.add_argument(
         "--data_path",
         type=str,
-        default=r"E:\RARE2025_processed_data\test",
+        default="/path/to/your/test_data",
         help="Path to test dataset",
     )
     parser.add_argument(
         "--experiment_path",
         type=str,
-        default=r"C:\Users\20172619\OneDrive - TU Eindhoven\PhD\jaar 3\RARE2025-Baselines-private\output\2025-04-11_06-53-27_resnet50",
         help="Path to output experiment folder",
     )
     parser.add_argument(
         "--model_path",
         type=str,
-        default=r"C:\Users\20172619\OneDrive - TU Eindhoven\PhD\jaar 3\RARE2025-Baselines-private\output\2025-04-11_06-53-27_resnet50\best_model.pth",
         help="Path to the model checkpoint",
     )
     parser.add_argument(
-        "--model", type=str, default="resnet50", help="Model name (default: resnet50)"
+        "--model", type=str, help="Model name"
     )
     parser.add_argument(
         "--batch_size", type=int, default=1, help="Batch size for evaluation"
@@ -164,7 +162,6 @@ if __name__ == "__main__":
     parser.add_argument(
         "--output_file",
         type=str,
-        default=r"C:\Users\20172619\OneDrive - TU Eindhoven\PhD\jaar 3\RARE2025-Baselines-private\output\2025-04-11_06-53-27_resnet50\results.csv",
         help="File to save evaluation results",
     )
     args = parser.parse_args()

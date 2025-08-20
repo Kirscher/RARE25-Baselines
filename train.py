@@ -23,6 +23,7 @@ from torch.utils.data import (
 from dataset import RareDataset
 from utils import split_dataset
 from metrics import compute_metrics
+from loss import FocalLoss
 
 
 def train_one_epoch(model, dataloader, criterion, optimizer, device):
@@ -185,7 +186,13 @@ def main(args):
             msg = model.load_state_dict(state_dict, strict=False)
             print(msg)
 
-    criterion = nn.BCEWithLogitsLoss()
+    if args.loss == "focal_loss":
+        print("Using Focal Loss.")
+        criterion = FocalLoss()
+    else:
+        print("Using BCEWithLogitsLoss.")
+        criterion = nn.BCEWithLogitsLoss()
+
     optimizer = optim.Adam(model.parameters(), lr=args.lr)
 
     if args.use_wandb:
@@ -319,6 +326,13 @@ if __name__ == "__main__":
         "--use_gastronet",
         action="store_true",
         help="Use pretrained gastronet-weights for the model",
+    )
+    parser.add_argument(
+        "--loss",
+        type=str,
+        choices=["bce", "focal_loss"],
+        default="bce",
+        help="Loss function to use",
     )
     args = parser.parse_args()
     main(args)
